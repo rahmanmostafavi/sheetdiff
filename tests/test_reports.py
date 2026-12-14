@@ -2,7 +2,6 @@ from openpyxl import load_workbook
 
 from sheetdiff.engine import compare_records
 from sheetdiff.reports import export_html, export_xlsx
-from sheetdiff.reports import export_html, export_xlsx
 
 
 def sample_result():

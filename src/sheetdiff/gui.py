@@ -65,10 +65,16 @@ def main() -> None:
             actions = QHBoxLayout()
             compare_button = QPushButton("Compare")
             compare_button.clicked.connect(self.compare)
-            export_button = QPushButton("Export JSON")
-            export_button.clicked.connect(self.export_json)
+            export_json_button = QPushButton("Export JSON")
+            export_json_button.clicked.connect(lambda: self.export_report("json"))
+            export_html_button = QPushButton("Export HTML")
+            export_html_button.clicked.connect(lambda: self.export_report("html"))
+            export_excel_button = QPushButton("Export Excel")
+            export_excel_button.clicked.connect(lambda: self.export_report("xlsx"))
             actions.addWidget(compare_button)
-            actions.addWidget(export_button)
+            actions.addWidget(export_json_button)
+            actions.addWidget(export_html_button)
+            actions.addWidget(export_excel_button)
             actions.addStretch()
             layout.addLayout(actions)
             layout.addWidget(self.summary)
@@ -142,21 +148,39 @@ def main() -> None:
         def _json(value: Any) -> str:
             return json.dumps(value, ensure_ascii=False, default=str)
 
-        def export_json(self) -> None:
+        def export_report(self, report_format: str) -> None:
             if self.last_report is None:
                 QMessageBox.information(self, "No report", "Run a comparison first.")
                 return
-            path, _ = QFileDialog.getSaveFileName(
-                self, "Save JSON report", "sheetdiff-report.json", "JSON files (*.json)"
-            )
+            choices = {
+                "json": ("JSON files (*.json)", "sheetdiff-report.json"),
+                "html": ("HTML files (*.html)", "sheetdiff-report.html"),
+                "xlsx": ("Excel files (*.xlsx)", "sheetdiff-report.xlsx"),
+            }
+            file_filter, default_name = choices[report_format]
+            path, _ = QFileDialog.getSaveFileName(self, "Save report", default_name, file_filter)
             if not path:
                 return
             try:
-                Path(path).write_text(
-                    json.dumps(self.last_report, ensure_ascii=False, indent=2, default=str) + "\n",
-                    encoding="utf-8",
-                )
-            except OSError as exc:
+                if report_format == "json":
+                    Path(path).write_text(
+                        json.dumps(self.last_report, ensure_ascii=False, indent=2, default=str) + "\\n",
+                        encoding="utf-8",
+                    )
+                else:
+                    from sheetdiff.models import ComparisonResult
+                    from sheetdiff.reports import export_html, export_xlsx
+                    result = ComparisonResult(
+                        keys=self.last_report["keys"],
+                        added=self.last_report["added"],
+                        removed=self.last_report["removed"],
+                        modified=self.last_report["modified"],
+                    )
+                    if report_format == "html":
+                        export_html(result, path)
+                    else:
+                        export_xlsx(result, path)
+            except (OSError, ValueError) as exc:
                 QMessageBox.critical(self, "Export failed", str(exc))
                 return
             QMessageBox.information(self, "Export complete", f"Report saved to {path}")

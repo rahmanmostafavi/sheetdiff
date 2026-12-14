@@ -1,5 +1,16 @@
 """Command-line interface."""
+
 import json
+from pathlib import Path
+from typing import Literal
+
+import typer
+from rich.console import Console
+from rich.table import Table
+
+from sheetdiff.engine import ComparisonError, compare_records
+from sheetdiff.readers import InputFileError, read_table
+from sheetdiff.reports import export_html, export_xlsx
 from pathlib import Path
 from typing import Literal
 import typer

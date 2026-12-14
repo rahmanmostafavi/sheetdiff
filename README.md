@@ -50,6 +50,10 @@ uv sync --extra desktop
 uv run sheetdiff-gui
 ```
 
+## Windows executables
+
+Each successful push to the main branch triggers a Windows build after tests pass. The `sheetdiff-windows` artifact contains the desktop application folder (`SheetDiff/SheetDiff.exe` and its runtime files) and `sheetdiff-cli.exe`. Download it from the workflow run; artifacts are retained for 14 days. A signed installer is not included yet.
+
 ## Report formats\n\nUse `--output` with a `.json`, `.html`, or `.xlsx` extension. SheetDiff selects the matching exporter automatically; `--format json|html|xlsx` can also be supplied explicitly. The Excel workbook contains Summary, Added, Removed, and Modified worksheets. The HTML report is self-contained and suitable for sharing.\n\n## JSON output
 
 The report contains three collections:

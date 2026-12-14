@@ -20,3 +20,30 @@ jobs:
         run: uv run ruff check .
       - name: Test
         run: uv run pytest
+
+  build-windows:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Set up Python
+        run: uv python install 3.12
+      - name: Install desktop and build dependencies
+        run: uv sync --extra desktop --extra build
+      - name: Build desktop executable
+        run: uv run pyinstaller --noconfirm --clean --windowed --name SheetDiff --collect-all PySide6 --collect-all shiboken6 src/sheetdiff/gui.py
+      - name: Build CLI executable
+        run: uv run pyinstaller --noconfirm --clean --onefile --name sheetdiff-cli src/sheetdiff/cli.py
+      - name: Upload Windows executables
+        uses: actions/upload-artifact@v4
+        with:
+          name: sheetdiff-windows
+          path: |
+            dist/SheetDiff/
+            dist/sheetdiff-cli.exe
+          if-no-files-found: error
+          retention-days: 14

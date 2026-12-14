@@ -11,7 +11,7 @@ SheetDiff compares two tabular files by one or more key columns. It detects adde
 - Detect added, removed, and modified rows.
 - Report changed columns with before/after values.
 - Select an Excel worksheet.
-- Export machine-readable JSON.
+- Export machine-readable JSON, standalone HTML, and formatted Excel reports.
 - Use from the command line or a desktop interface.
 
 ## Quick start
@@ -22,7 +22,7 @@ Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 git clone https://github.com/rahmanmostafavi/sheetdiff.git
 cd sheetdiff
 uv sync --extra dev
-uv run sheetdiff compare old.xlsx new.xlsx --key id --output diff.json
+uv run sheetdiff compare old.xlsx new.xlsx --key id --output diff.json\nuv run sheetdiff compare old.xlsx new.xlsx --key id --output diff.html\nuv run sheetdiff compare old.xlsx new.xlsx --key id --output diff.xlsx
 ```
 
 For CSV files:
@@ -50,7 +50,7 @@ uv sync --extra desktop
 uv run sheetdiff-gui
 ```
 
-## JSON output
+## Report formats\n\nUse `--output` with a `.json`, `.html`, or `.xlsx` extension. SheetDiff selects the matching exporter automatically; `--format json|html|xlsx` can also be supplied explicitly. The Excel workbook contains Summary, Added, Removed, and Modified worksheets. The HTML report is self-contained and suitable for sharing.\n\n## JSON output
 
 The report contains three collections:
 
@@ -67,7 +67,7 @@ Each modified field includes its old and new values. The report also includes su
 - Formula results and cell formatting are not compared.
 - CSV encoding is detected as UTF-8 with BOM support; other encodings should be converted to UTF-8.
 - XLSX formulas are read as stored values; SheetDiff does not calculate formulas.
-- Large-file streaming and HTML/Excel reports are planned, not yet implemented.
+- Large-file streaming and progress reporting are not included yet.
 
 ## Development
 
@@ -84,7 +84,7 @@ uv run ruff check .
 - [x] Added, removed, and modified record detection
 - [x] CLI and JSON report
 - [x] Desktop comparison workflow and JSON export
-- [ ] HTML and Excel reports
+- [x] HTML and Excel reports
 - [ ] Large-file optimization
 
 ## License

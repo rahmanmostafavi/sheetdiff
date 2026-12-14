@@ -1,0 +1,91 @@
+# SheetDiff
+
+**Open-source Excel and CSV comparison tool with Desktop UI and CLI.**
+
+SheetDiff compares two tabular files by one or more key columns. It detects added, removed, and modified records even when row order differs.
+
+## Features
+
+- Compare CSV and XLSX files.
+- Match records using a single key or a composite key.
+- Detect added, removed, and modified rows.
+- Report changed columns with before/after values.
+- Select an Excel worksheet.
+- Export machine-readable JSON.
+- Use from the command line or a desktop interface.
+
+## Quick start
+
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+
+```bash
+git clone https://github.com/rahmanmostafavi/sheetdiff.git
+cd sheetdiff
+uv sync --extra dev
+uv run sheetdiff compare old.xlsx new.xlsx --key id --output diff.json
+```
+
+For CSV files:
+
+```bash
+uv run sheetdiff compare old.csv new.csv --key id
+```
+
+For a composite key:
+
+```bash
+uv run sheetdiff compare old.xlsx new.xlsx --key id --key region
+```
+
+Choose a worksheet:
+
+```bash
+uv run sheetdiff compare old.xlsx new.xlsx --key id --sheet "Data"
+```
+
+Launch the desktop application (install the optional GUI dependency):
+
+```bash
+uv sync --extra desktop
+uv run sheetdiff-gui
+```
+
+## JSON output
+
+The report contains three collections:
+
+- `added`: records found only in the new file.
+- `removed`: records found only in the old file.
+- `modified`: matching records with one or more changed columns.
+
+Each modified field includes its old and new values. The report also includes summary counts and the selected key columns.
+
+## Current limitations
+
+- Matching is exact; fuzzy matching is not included.
+- Formula results and cell formatting are not compared.
+- CSV encoding is detected as UTF-8 with BOM support; other encodings should be converted to UTF-8.
+- XLSX formulas are read as stored values; SheetDiff does not calculate formulas.
+- Large-file streaming and HTML/Excel reports are planned, not yet implemented.
+
+## Development
+
+```bash
+uv sync --extra dev
+uv run pytest
+uv run ruff check .
+```
+
+## Roadmap
+
+- [x] CSV and XLSX readers
+- [x] Key-based comparison
+- [x] Added, removed, and modified record detection
+- [x] CLI and JSON report
+- [ ] Desktop comparison workflow
+- [ ] HTML and Excel reports
+- [ ] Large-file optimization
+
+## License
+
+MIT. See [LICENSE](LICENSE).

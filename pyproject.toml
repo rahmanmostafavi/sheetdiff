@@ -1,0 +1,31 @@
+[project]
+name = "sheetdiff"
+version = "0.1.0"
+description = "Open-source Excel and CSV comparison tool with Desktop UI and CLI"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "SheetDiff contributors" }]
+dependencies = ["openpyxl>=3.1.5", "typer>=0.15.1", "rich>=13.9"]
+
+[project.optional-dependencies]
+desktop = ["PySide6>=6.8"]
+dev = ["pytest>=8.3", "ruff>=0.9"]
+
+[project.scripts]
+sheetdiff = "sheetdiff.cli:app"
+sheetdiff-gui = "sheetdiff.gui:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sheetdiff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

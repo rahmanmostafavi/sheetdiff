@@ -10,12 +10,6 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 from sheetdiff.models import ComparisonResult
-import json
-from pathlib import Path
-from typing import Any
-from openpyxl import Workbook
-from openpyxl.styles import Alignment, Font, PatternFill
-from openpyxl.utils import get_column_letter
 from sheetdiff.models import ComparisonResult
 
 

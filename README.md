@@ -62,6 +62,7 @@ Each modified field includes its old and new values. The report also includes su
 
 ## Current limitations
 
+- The desktop UI is intentionally minimal; advanced filtering and large-file progress reporting are not included.
 - Matching is exact; fuzzy matching is not included.
 - Formula results and cell formatting are not compared.
 - CSV encoding is detected as UTF-8 with BOM support; other encodings should be converted to UTF-8.
@@ -82,7 +83,7 @@ uv run ruff check .
 - [x] Key-based comparison
 - [x] Added, removed, and modified record detection
 - [x] CLI and JSON report
-- [ ] Desktop comparison workflow
+- [x] Desktop comparison workflow and JSON export
 - [ ] HTML and Excel reports
 - [ ] Large-file optimization
 

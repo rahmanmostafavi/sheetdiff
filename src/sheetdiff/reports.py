@@ -10,7 +10,6 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 from sheetdiff.models import ComparisonResult
-from sheetdiff.models import ComparisonResult
 
 
 def _display(value: Any) -> str:
